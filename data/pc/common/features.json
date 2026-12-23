@@ -181,14 +181,6 @@
     ]
   },
   {
-    "name": "clientTickEndPacket",
-    "description": "Client must send an empty serverbound tick_end packet once per client tick. The server uses it to reset its per-tick received-movement-packet bookkeeping (receivedPositionThisTick/receivedMovementThisTick); without it, the second position-bearing move packet ever sent (no matter how much later) gets the client kicked with multiplayer.disconnect.invalid_player_movement. Found live-testing against a 26.3 server by decompiling ServerGamePacketListenerImpl.handleClientTickEnd.",
-    "versions": [
-      "1.21.3",
-      "latest"
-    ]
-  },
-  {
     "name": "clientUpdateBookIdWhenSign",
     "description": "when sending MC|BSign, item type should be written_book",
     "versions": [
@@ -1017,7 +1009,7 @@
   },
   {
     "name": "sendsClientTickEndPacket",
-    "description": "client sends a tick_end packet at the end of every tick",
+    "description": "Client must send an empty serverbound tick_end packet once per client tick; the server resets per-tick movement-packet bookkeeping on it (without it a second position-bearing packet kicks with invalid_player_movement)",
     "versions": [
       "1.21.2",
       "latest"
