@@ -5,6 +5,7 @@
    varint: native
    varlong: native
    optvarint: varint
+   nullableVarInt: native
    pstring: native
    buffer: native
    u8: native
@@ -1272,7 +1273,7 @@
             villagerType: varint
             villagerProfession: varint
             level: varint
-         if optional_unsigned_int: optvarint
+         if optional_unsigned_int: nullableVarInt
          if pose: varint
          if cat_variant: varint
          if cat_sound_variant: varint
@@ -2128,12 +2129,12 @@
       dimension: varint
       name: string
       hashedSeed: i64
-      gamemode: i8 =>
+      gamemode: varint =>
          - survival
          - creative
          - adventure
          - spectator
-      previousGamemode: u8
+      previousGamemode: nullableVarInt
       isDebug: bool
       isFlat: bool
       death?: GlobalPos
@@ -2580,17 +2581,17 @@
    packet_move_minecart: # 1.21.3
       entityId: varint
       steps: []varint
-         position: vec3f
-         velocity: vec3f
-         yaw: f32
-         pitch: f32
+         position: vec3f64
+         movement: vec3f64
+         yRot: i8
+         xRot: i8
          weight: f32
    # MC: ClientboundMoveEntityPacket.Rot
    packet_entity_look:
       entityId: varint
+      onGround: bool
       yaw: i8
       pitch: i8
-      onGround: bool
    # MC: ClientboundMoveVehiclePacket
    packet_vehicle_move:
       x: f64
@@ -2751,7 +2752,7 @@
          recipe:
             displayId: varint
             display: RecipeDisplay
-            group: optvarint
+            group: nullableVarInt
             # This ID corresponds to the "recipe_book_category" registry
             category: varint =>
                - crafting_building_blocks
@@ -3892,7 +3893,7 @@
       isFrontText: bool
    # MC: ServerboundSpectatorActionPacket
    packet_spectator_action:
-      entityId?: varint
+      entityId: nullableVarInt
    # MC: ServerboundTeleportToEntityPacket
    packet_spectate:
       target: UUID

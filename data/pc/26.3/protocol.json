@@ -3,6 +3,7 @@
     "varint": "native",
     "varlong": "native",
     "optvarint": "varint",
+    "nullableVarInt": "native",
     "pstring": "native",
     "buffer": "native",
     "u8": "native",
@@ -4081,7 +4082,7 @@
                     }
                   ]
                 ],
-                "optional_unsigned_int": "optvarint",
+                "optional_unsigned_int": "nullableVarInt",
                 "pose": "varint",
                 "cat_variant": "varint",
                 "cat_sound_variant": "varint",
@@ -6388,7 +6389,7 @@
               "type": [
                 "mapper",
                 {
-                  "type": "i8",
+                  "type": "varint",
                   "mappings": {
                     "0": "survival",
                     "1": "creative",
@@ -6400,7 +6401,7 @@
             },
             {
               "name": "previousGamemode",
-              "type": "u8"
+              "type": "nullableVarInt"
             },
             {
               "name": "isDebug",
@@ -8111,19 +8112,19 @@
                     [
                       {
                         "name": "position",
-                        "type": "vec3f"
+                        "type": "vec3f64"
                       },
                       {
-                        "name": "velocity",
-                        "type": "vec3f"
+                        "name": "movement",
+                        "type": "vec3f64"
                       },
                       {
-                        "name": "yaw",
-                        "type": "f32"
+                        "name": "yRot",
+                        "type": "i8"
                       },
                       {
-                        "name": "pitch",
-                        "type": "f32"
+                        "name": "xRot",
+                        "type": "i8"
                       },
                       {
                         "name": "weight",
@@ -8144,16 +8145,16 @@
               "type": "varint"
             },
             {
+              "name": "onGround",
+              "type": "bool"
+            },
+            {
               "name": "yaw",
               "type": "i8"
             },
             {
               "name": "pitch",
               "type": "i8"
-            },
-            {
-              "name": "onGround",
-              "type": "bool"
             }
           ]
         ],
@@ -8719,7 +8720,7 @@
                             },
                             {
                               "name": "group",
-                              "type": "optvarint"
+                              "type": "nullableVarInt"
                             },
                             {
                               "name": "category",
@@ -11985,10 +11986,7 @@
           [
             {
               "name": "entityId",
-              "type": [
-                "option",
-                "varint"
-              ]
+              "type": "nullableVarInt"
             }
           ]
         ],
