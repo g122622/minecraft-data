@@ -330,37 +330,7 @@
                 ],
                 "custom_name": "anonymousNbt",
                 "minimum_attack_charge": "f32",
-                "damage_type": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "damageType",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "damageTypeId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "DamageTypeData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
+                "damage_type": "varint",
                 "item_name": "anonymousNbt",
                 "item_model": "string",
                 "lore": [
@@ -683,7 +653,7 @@
                     }
                   ]
                 ],
-                "damage_resistant": "string",
+                "damage_resistant": "IDSet",
                 "tool": [
                   "container",
                   [
@@ -943,7 +913,7 @@
                       "name": "bypassedBy",
                       "type": [
                         "option",
-                        "string"
+                        "IDSet"
                       ]
                     },
                     {
@@ -1376,101 +1346,11 @@
                     }
                   ]
                 ],
-                "instrument": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "data",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "instrumentId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "InstrumentData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
-                "provides_trim_material": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "material",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "materialId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "ArmorTrimMaterial"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
+                "instrument": "InstrumentHolder",
+                "provides_trim_material": "TrimMaterialHolder",
                 "ominous_bottle_amplifier": "varint",
-                "jukebox_playable": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "song",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "songId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "JukeboxSongData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
-                "provides_banner_patterns": "string",
+                "jukebox_playable": "JukeboxSongHolder",
+                "provides_banner_patterns": "IDSet",
                 "recipes": "anonymousNbt",
                 "lodestone_tracker": [
                   "container",
@@ -1817,6 +1697,36 @@
         }
       }
     ],
+    "InstrumentHolder": [
+      "registryEntryHolder",
+      {
+        "baseName": "instrumentId",
+        "otherwise": {
+          "name": "data",
+          "type": "InstrumentData"
+        }
+      }
+    ],
+    "TrimMaterialHolder": [
+      "registryEntryHolder",
+      {
+        "baseName": "materialId",
+        "otherwise": {
+          "name": "data",
+          "type": "ArmorTrimMaterial"
+        }
+      }
+    ],
+    "JukeboxSongHolder": [
+      "registryEntryHolder",
+      {
+        "baseName": "songId",
+        "otherwise": {
+          "name": "data",
+          "type": "JukeboxSongData"
+        }
+      }
+    ],
     "ContextProviderHolder": [
       "registryEntryHolder",
       {
@@ -2156,30 +2066,8 @@
       "container",
       [
         {
-          "name": "assetBase",
+          "name": "paletteId",
           "type": "string"
-        },
-        {
-          "name": "overrideArmorAssets",
-          "type": [
-            "array",
-            {
-              "countType": "varint",
-              "type": [
-                "container",
-                [
-                  {
-                    "name": "key",
-                    "type": "string"
-                  },
-                  {
-                    "name": "value",
-                    "type": "string"
-                  }
-                ]
-              ]
-            }
-          ]
         },
         {
           "name": "description",
@@ -2218,6 +2106,10 @@
         {
           "name": "range",
           "type": "f32"
+        },
+        {
+          "name": "durabilityDamage",
+          "type": "varint"
         },
         {
           "name": "description",
@@ -2278,64 +2170,6 @@
         {
           "name": "colorId",
           "type": "varint"
-        }
-      ]
-    ],
-    "DamageTypeData": [
-      "container",
-      [
-        {
-          "name": "msgId",
-          "type": "string"
-        },
-        {
-          "name": "scaling",
-          "type": [
-            "mapper",
-            {
-              "type": "varint",
-              "mappings": {
-                "0": "never",
-                "1": "when_caused_by_living_non_player",
-                "2": "always"
-              }
-            }
-          ]
-        },
-        {
-          "name": "exhaustion",
-          "type": "f32"
-        },
-        {
-          "name": "effects",
-          "type": [
-            "mapper",
-            {
-              "type": "varint",
-              "mappings": {
-                "0": "hurt",
-                "1": "thorns",
-                "2": "drowning",
-                "3": "burning",
-                "4": "poking",
-                "5": "freezing"
-              }
-            }
-          ]
-        },
-        {
-          "name": "deathMessageType",
-          "type": [
-            "mapper",
-            {
-              "type": "varint",
-              "mappings": {
-                "0": "default",
-                "1": "fall_variants",
-                "2": "intentional_game_design"
-              }
-            }
-          ]
         }
       ]
     ],

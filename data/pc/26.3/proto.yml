@@ -209,11 +209,8 @@
             speed_multiplier: f32
          if custom_name: anonymousNbt
          if minimum_attack_charge: f32
-         if damage_type:
-            hasHolder: bool
-            damageType: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "damageTypeId", "otherwise": { "name": "data", "type": "DamageTypeData" } }]
-               if false: string
+         # DamageType.STREAM_CODEC = holderRegistry(DAMAGE_TYPE): raw VarInt registry id (no bool, no inline).
+         if damage_type: varint
          if item_name: anonymousNbt
          if item_model: string
          if lore: anonymousNbt[]varint
@@ -294,7 +291,7 @@
          if use_cooldown:
             seconds: f32
             cooldownGroup?: string
-         if damage_resistant: string
+         if damage_resistant: IDSet
          if tool:
             rules: []varint
                blocks: IDSet
@@ -356,7 +353,7 @@
                threshold: f32
                base: f32
                factor: f32
-            bypassedBy?: string
+            bypassedBy?: IDSet
             blockSound?: ItemSoundHolder
             disableSound?: ItemSoundHolder
          if piercing_weapon:
@@ -447,23 +444,11 @@
          if block_entity_data:
             type: varint
             data: anonymousNbt
-         if instrument:
-            hasHolder: bool
-            data: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "instrumentId", "otherwise": { "name": "data", "type": "InstrumentData" } }]
-               if false: string
-         if provides_trim_material:
-            hasHolder: bool
-            material: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "materialId", "otherwise": { "name": "data", "type": "ArmorTrimMaterial" } }]
-               if false: string
+         if instrument: InstrumentHolder
+         if provides_trim_material: TrimMaterialHolder
          if ominous_bottle_amplifier: varint
-         if jukebox_playable:
-            hasHolder: bool
-            song: hasHolder ?
-               if true: ["registryEntryHolder", { "baseName": "songId", "otherwise": { "name": "data", "type": "JukeboxSongData" } }]
-               if false: string
-         if provides_banner_patterns: string
+         if jukebox_playable: JukeboxSongHolder
+         if provides_banner_patterns: IDSet
          if recipes: anonymousNbt
          if lodestone_tracker:
             # Specified if this lodestone points to a position; otherwise it spins randomly.
@@ -552,6 +537,18 @@
       "baseName": "soundId",
       "otherwise": { name: "data", type: "ItemSoundEvent" }
    }]
+   InstrumentHolder: ["registryEntryHolder", {
+      "baseName": "instrumentId",
+      "otherwise": { name: "data", type: "InstrumentData" }
+   }]
+   TrimMaterialHolder: ["registryEntryHolder", {
+      "baseName": "materialId",
+      "otherwise": { name: "data", type: "ArmorTrimMaterial" }
+   }]
+   JukeboxSongHolder: ["registryEntryHolder", {
+      "baseName": "songId",
+      "otherwise": { name: "data", type: "JukeboxSongData" }
+   }]
    # 26.3 context_int_provider / context_float_provider references (e.g. minecraft:cooking/time_boats):
    # a registry holder whose "inline" (id 0) form is the provider's resource key. Seen on the wire from a vanilla 26.3 server.
    ContextProviderHolder: ["registryEntryHolder", {
@@ -639,11 +636,9 @@
          if play_sound:
             sound: ItemSoundHolder
 
+   # TrimMaterial.DIRECT_STREAM_CODEC = paletteId (Identifier) + description (Component)
    ArmorTrimMaterial:
-      assetBase: string
-      overrideArmorAssets: []varint
-         key: string
-         value: string
+      paletteId: string
       description: anonymousNbt
 
    ArmorTrimPattern:
@@ -655,6 +650,7 @@
       soundEvent: ItemSoundHolder
       useDuration: f32
       range: f32
+      durabilityDamage: varint
       description: anonymousNbt
 
    JukeboxSongData:
@@ -669,25 +665,6 @@
    BannerPatternLayer:
       pattern: ["registryEntryHolder", { "baseName": "patternId", "otherwise": { "name": "data", "type": "BannerPattern" } }]
       colorId: varint
-
-   DamageTypeData:
-      msgId: string
-      scaling: varint =>
-         - never
-         - when_caused_by_living_non_player
-         - always
-      exhaustion: f32
-      effects: varint =>
-         - hurt
-         - thorns
-         - drowning
-         - burning
-         - poking
-         - freezing
-      deathMessageType: varint =>
-         - default
-         - fall_variants
-         - intentional_game_design
 
    KineticWeaponCondition:
       maxDurationTicks: varint
