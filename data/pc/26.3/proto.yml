@@ -617,7 +617,7 @@
       content: anonymousNbt
       filteredContent: anonOptionalNbt
 
-   ItemConsumeEffect: # 1.21.3
+   ItemConsumeEffect:
       type: varint =>
          - apply_effects
          - remove_effects
@@ -633,6 +633,7 @@
          if clear_all_effects: void
          if teleport_randomly:
             diameter: f32
+            directionalParticles: bool
          if play_sound:
             sound: ItemSoundHolder
 

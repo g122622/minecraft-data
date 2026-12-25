@@ -2044,6 +2044,10 @@
                     {
                       "name": "diameter",
                       "type": "f32"
+                    },
+                    {
+                      "name": "directionalParticles",
+                      "type": "bool"
                     }
                   ]
                 ],
